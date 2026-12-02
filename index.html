@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PRANA — Carry Calm. Wear Meaning.</title>
+    <meta
+      name="description"
+      content="PRANA — Premium jewellery inspired by natural stones, personal meaning, intention, and individuality."
+    />
+    <meta property="og:title" content="PRANA — Carry Calm. Wear Meaning." />
+    <meta
+      property="og:description"
+      content="Premium jewellery inspired by natural stones, personal meaning, intention, and individuality."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var params = new URLSearchParams(window.location.search);
+        var forceIntro = params.has('intro');
+        var skipIntro = params.has('nointro') || params.get('autostart') === '1';
+        var reduced =
+          !forceIntro &&
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!skipIntro && !reduced) {
+          root.classList.add('intro-active');
+
+          var completeEarly = function () {
+            if (window.__PRANA_INTRO_SKIPPED__) return;
+            window.__PRANA_INTRO_SKIPPED__ = true;
+            if (window.__PRANA_INTRO_FAILSAFE__) {
+              window.clearTimeout(window.__PRANA_INTRO_FAILSAFE__);
+              window.__PRANA_INTRO_FAILSAFE__ = undefined;
+            }
+            root.classList.remove('intro-active', 'intro-revealing');
+            var slot = document.querySelector('[data-testid="prana-logo-slot"]');
+            if (slot) slot.style.opacity = '1';
+            var el = document.getElementById('intro');
+            if (el) el.hidden = true;
+            if (document.body) {
+              document.body.dataset.entranceState = 'complete';
+            }
+            window.dispatchEvent(new CustomEvent('prana:intro-complete'));
+          };
+
+          window.__PRANA_EARLY_SKIP_HANDLER__ = function (event) {
+            var target = event && event.target;
+            if (
+              target &&
+              target.closest &&
+              target.closest('#introSkip')
+            ) {
+              completeEarly();
+            }
+          };
+
+          window.__PRANA_EARLY_KEY_HANDLER__ = function (event) {
+            if (event && event.key === 'Escape') {
+              completeEarly();
+            }
+          };
+
+          document.addEventListener('click', window.__PRANA_EARLY_SKIP_HANDLER__);
+          window.addEventListener('keydown', window.__PRANA_EARLY_KEY_HANDLER__);
+
+          window.__PRANA_INTRO_FAILSAFE__ = window.setTimeout(
+            completeEarly,
+            18000,
+          );
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      html {
+        scrollbar-gutter: stable;
+      }
+      html.intro-active {
+        overflow: hidden;
+      }
+      html.intro-active:not(.intro-revealing) #root {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .intro {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        pointer-events: auto;
+        background-color: transparent;
+      }
+      html.intro-active .intro {
+        display: flex;
+      }
+      .intro__bg {
+        position: absolute;
+        inset: 0;
+        background-color: #ffffff;
+        opacity: 1;
+      }
+      .intro__halo {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+      .intro__ring {
+        width: min(24.5rem, 80vw);
+        height: min(24.5rem, 80vw);
+        border-radius: 9999px;
+        border: 1px solid rgba(59, 38, 84, 0.11);
+        opacity: 0;
+        transform: scale(0.72);
+      }
+      .intro__stage {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+      }
+      .intro__mark {
+        grid-area: 1 / 1;
+        height: 132px;
+        aspect-ratio: 708 / 444;
+        width: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.38);
+      }
+      @media (min-width: 640px) {
+        .intro__mark {
+          height: 176px;
+        }
+      }
+      .intro__mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        user-select: none;
+      }
+      .intro__wordmark {
+        grid-area: 1 / 1;
+        margin-top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+        transform: translate3d(0, 8px, 0) scale(0.98);
+      }
+      .intro__wordmark img {
+        height: 76px;
+        width: auto;
+        max-width: 84vw;
+        object-fit: contain;
+        user-select: none;
+      }
+      @media (min-width: 640px) {
+        .intro__wordmark img {
+          height: 118px;
+        }
+      }
+      .intro__skip {
+        position: fixed;
+        right: 1.5rem;
+        bottom: 1.5rem;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 1.25rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(59, 38, 84, 0.14);
+        background: #ffffff;
+        color: #4a3960;
+        font-family: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        opacity: 0.92;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div
+      id="intro"
+      class="intro"
+      data-testid="prana-entrance-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="PRANA brand entrance"
+    >
+      <div id="introBg" class="intro__bg" aria-hidden="true"></div>
+
+      <div id="introHalo" class="intro__halo" aria-hidden="true">
+        <div class="intro__ring"></div>
+      </div>
+
+      <div class="intro__stage">
+        <div
+          id="introMark"
+          class="intro__mark"
+          data-testid="prana-entrance-logo"
+        >
+          <img
+            src="./assets/aistudio/mark-dark_90991fa2.png"
+            alt="PRANA lotus emblem"
+            draggable="false"
+          />
+        </div>
+
+        <div
+          id="introWordmark"
+          class="intro__wordmark"
+          data-testid="prana-entrance-wordmark"
+        >
+          <img
+            src="./assets/aistudio/wordmark_e7614204.svg"
+            alt="PRANA"
+            draggable="false"
+          />
+        </div>
+      </div>
+
+      <button id="introSkip" class="intro__skip" type="button">Skip</button>
+    </div>
+
+    <div id="root" data-page="/"></div>
+    <script defer src="./app.js"></script>
+  </body>
+</html>

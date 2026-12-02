@@ -1,0 +1,8 @@
+{
+  "name": "PRANA",
+  "description": "PRANA — Premium jewellery inspired by natural stones, personal meaning, intention, and individuality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
